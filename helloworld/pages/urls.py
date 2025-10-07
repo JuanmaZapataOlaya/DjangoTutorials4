@@ -1,10 +1,8 @@
 from django.urls import path
-from .views import HomePageView
-from .views import AboutPageView
-from .views import ContactView
-from .views import ProductIndexView, ProductShowView, ProductCreateView  # Asegúrate de importar ProductCreateView
+from .views import HomePageView, AboutPageView, ContactView
+from .views import ProductIndexView, ProductShowView, ProductCreateView
 from .views import CartView, CartRemoveAllView
-from .views import ImageViewFactory
+from .views import ImageViewFactory, ProductListAPIView
 from .utils import ImageLocalStorage
 
 
@@ -19,5 +17,6 @@ urlpatterns = [
     path('cart/add/<str:product_id>', CartView.as_view(), name='cart_add'), 
     path('cart/removeAll', CartRemoveAllView.as_view(), name='cart_removeAll'),
     path('image/', ImageViewFactory(ImageLocalStorage()).as_view(), name='image_index'), 
-    path('image/save', ImageViewFactory(ImageLocalStorage()).as_view(), name='image_save')
+    path('image/save', ImageViewFactory(ImageLocalStorage()).as_view(), name='image_save'),
+    path('api/products/', ProductListAPIView.as_view(), name='api-products'),
 ]

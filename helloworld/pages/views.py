@@ -6,6 +6,8 @@ from django.urls import reverse
 from django import forms 
 from django.core.exceptions import ValidationError 
 from .models import Product 
+from rest_framework import generics
+from .serializers import ProductSerializer
 
 class HomePageView(TemplateView):
     template_name = 'pages/home.html'
@@ -154,3 +156,7 @@ def ImageViewFactory(image_storage):
             request.session['image_url'] = image_url 
             return redirect('image_index') 
     return ImageView
+
+class ProductListAPIView(generics.ListAPIView):
+    queryset = Product.objects.all()
+    serializer_class = ProductSerializer
